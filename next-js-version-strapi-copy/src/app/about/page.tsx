@@ -33,7 +33,7 @@ export default async function About() {
       </ArticleLayout>
 
       <section className="page-section-bg-gray">
-        <div className="page-content-wrapper">
+        <div className="page-content-wrapper about-gutter">
           <div className="page-content-inner">
             <div className="content-container-wide">
               <ContactForm />

@@ -1083,3 +1083,6 @@ h1, h2, h3, h4, h5, h6, .h7 {
 .nav-mobile-close-button:hover,
 .nav-mobile-close-button:focus,
 .nav-mobile-close-button:active { background: transparent !important; }
+
+/* About form section: same side gutter as the article above it (1.5rem phone, 3rem from tablet up) */
+@media (min-width: 768px) { .about-gutter { padding-inline: 3rem; } }
