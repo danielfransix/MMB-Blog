@@ -30,7 +30,7 @@ export default function HeroCarousel({ posts }: HeroCarouselProps) {
   };
 
   // Full-bleed scroller; first card aligns with the page content edge.
-  const edge = 'max(3rem, calc((100% - 1296px) / 2 + 3rem))';
+  const edge = 'max(1.5rem, calc((100% - 1296px) / 2 + 1.5rem))';
 
   const scrollToIndex = (index: number) => {
     const i = Math.max(0, Math.min(maxIndex, index));
@@ -69,7 +69,7 @@ export default function HeroCarousel({ posts }: HeroCarouselProps) {
       </div>
 
       {/* Carousel Controls */}
-      <div className="flex justify-center items-center gap-4 mt-8 max-w-[1296px] mx-auto px-12">
+      <div className="flex justify-center items-center gap-4 mt-8 max-w-[1296px] mx-auto px-6">
         <button
           onClick={goToPrevious}
           disabled={currentIndex === 0}

@@ -149,7 +149,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
   
   .layout-footer-content {
-    @apply max-w-[1296px] mx-auto px-12 flex justify-start items-center flex-wrap gap-5;
+    @apply max-w-[1296px] mx-auto px-6 flex justify-start items-center flex-wrap gap-5;
   }
   
   
@@ -248,7 +248,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
   
   .page-content-wrapper {
-    @apply flex flex-col items-stretch justify-start w-full max-w-[1296px] mx-auto px-12;
+    @apply flex flex-col items-stretch justify-start w-full max-w-[1296px] mx-auto px-6;
   }
   
   .page-content-inner {
