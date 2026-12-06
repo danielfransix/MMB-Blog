@@ -34,7 +34,7 @@ export function SectionBreadcrumb({ section, href, category }: { section: string
   );
 }
 
-export function ArticleLayout({ breadcrumb, title, summary, cover, headings, children }: LayoutProps) {
+export function ArticleLayout({ breadcrumb, title, cover, headings, children }: LayoutProps) {
   const coverSrc = cover?.url ? getStrapiMedia(cover.url) : null;
   return (
     <main className={styles.page}>
@@ -43,7 +43,6 @@ export function ArticleLayout({ breadcrumb, title, summary, cover, headings, chi
           <header className={`${styles.header} ${styles.enter}`}>
             {breadcrumb}
             <h1 className={styles.title}>{title}</h1>
-            {summary ? <p className={styles.summary}>{summary}</p> : null}
           </header>
           {coverSrc ? (
             <div className={`${styles.cover} ${styles.enter}`} style={{ "--i": 1 } as React.CSSProperties}>
