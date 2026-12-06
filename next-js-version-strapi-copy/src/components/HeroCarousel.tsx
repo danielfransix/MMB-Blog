@@ -75,7 +75,7 @@ export default function HeroCarousel({ posts }: HeroCarouselProps) {
           ref={carouselRef}
           onScroll={handleScroll}
           className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          style={{ gap: `${gap}px`, paddingInline: edge, scrollPaddingInline: edge }}
+          style={{ gap: `${gap}px`, paddingInline: edge, scrollPaddingInline: edge, paddingBlock: "0.5rem", marginBlock: "-0.5rem" }}
         >
           {displayPosts.map((post) => (
             <div key={post.id} className="flex-shrink-0 snap-start" style={{ width: `${cardWidth}px` }}>
