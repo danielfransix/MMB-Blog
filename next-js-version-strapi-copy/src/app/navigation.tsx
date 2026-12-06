@@ -101,7 +101,7 @@ export function Navigation() {
           {/* Mobile Menu Button */}
           <button
             onClick={toggleMobileMenu}
-            className="nav-mobile-menu-button hover:bg-transparent"
+            className="nav-mobile-menu-button"
             aria-label="Toggle mobile menu"
           >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" className="nav-mobile-menu-icon">
@@ -133,7 +133,7 @@ export function Navigation() {
               <span className="nav-mobile-title">Menu</span>
               <button
                 onClick={closeMobileMenu}
-                className="nav-mobile-close-button hover:bg-transparent"
+                className="nav-mobile-close-button"
                 aria-label="Close menu"
               >
                 <svg className="nav-mobile-close-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">

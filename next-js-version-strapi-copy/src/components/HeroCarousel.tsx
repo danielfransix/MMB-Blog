@@ -24,9 +24,9 @@ export default function HeroCarousel({ posts }: HeroCarouselProps) {
 
   // Calculate card width
   // Desktop: 35% of viewport (half of previous 70%)
-  // Mobile: 85% of viewport for better readability
+  // Mobile: 72% of viewport (next card peeks in) for better readability
   const isMobile = viewportWidth < 768;
-  const cardWidth = viewportWidth * (isMobile ? 0.85 : 0.35);
+  const cardWidth = viewportWidth * (isMobile ? 0.72 : 0.35);
   const gap = 16;
   const containerWidth = cardWidth * displayPosts.length + gap * (displayPosts.length - 1);
 
@@ -45,46 +45,46 @@ export default function HeroCarousel({ posts }: HeroCarouselProps) {
     return () => window.removeEventListener('resize', updateViewportWidth);
   }, []);
 
-  const goToPrevious = () => {
-    setCurrentIndex(prev => prev > 0 ? prev - 1 : 0);
+  const step = cardWidth + gap;
+  // Full-bleed scroller; first card aligns with the page content edge.
+  const edge = 'max(3rem, calc((100% - 1296px) / 2 + 3rem))';
+
+  const scrollToIndex = (index: number) => {
+    const i = Math.max(0, Math.min(maxIndex, index));
+    setCurrentIndex(i);
+    carouselRef.current?.scrollTo({ left: i * step, behavior: 'smooth' });
   };
 
-  const goToNext = () => {
-    setCurrentIndex(prev => prev < maxIndex ? prev + 1 : maxIndex);
-  };
+  const goToPrevious = () => scrollToIndex(currentIndex - 1);
+  const goToNext = () => scrollToIndex(currentIndex + 1);
+  const goToSlide = (index: number) => scrollToIndex(index);
 
-  const goToSlide = (index: number) => {
-    setCurrentIndex(index);
+  // Keep the dots in sync with native touch / trackpad scrolling.
+  const handleScroll = () => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2;
+    const index = atEnd ? maxIndex : Math.round(el.scrollLeft / step);
+    setCurrentIndex(Math.max(0, Math.min(maxIndex, index)));
   };
 
   return (
     <div className="relative w-full overflow-hidden bg-white">
-      {/* Carousel content - full width */}
-      <div className="w-full overflow-hidden">
-        <div className="max-w-[1296px] mx-auto px-12">
-          <div className="flex padding-left-0">
-            <div 
-              ref={carouselRef}
-              className="flex transition-transform duration-500 ease-in-out"
-              style={{
-                transform: `translateX(-${currentIndex * (cardWidth + gap)}px)`,
-                width: `${containerWidth}px`,
-                gap: `${gap}px`
-              } as React.CSSProperties}
-            >
-            {displayPosts.map((post, index) => (
-              <div key={index} className="flex-shrink-0" style={{ width: `${cardWidth}px` }}>
-                <HeroCard
-                  title={post.title}
-                  href={post.href}
-                  imageSrc={post.imageSrc}
-                />
-              </div>
-            ))}
-          </div>
+      <div>
+        <div
+          ref={carouselRef}
+          onScroll={handleScroll}
+          className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          style={{ gap: `${gap}px`, paddingInline: edge, scrollPaddingInline: edge }}
+        >
+          {displayPosts.map((post) => (
+            <div key={post.id} className="flex-shrink-0 snap-start" style={{ width: `${cardWidth}px` }}>
+              <HeroCard title={post.title} href={post.href} imageSrc={post.imageSrc} />
+            </div>
+          ))}
         </div>
       </div>
-      
+
       {/* Carousel Controls */}
       <div className="flex justify-center items-center gap-4 mt-8 max-w-[1296px] mx-auto px-12">
         <button
@@ -121,7 +121,6 @@ export default function HeroCarousel({ posts }: HeroCarouselProps) {
             <polyline points="9,18 15,12 9,6"></polyline>
           </svg>
         </button>
-      </div>
       </div>
     </div>
   );

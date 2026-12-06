@@ -210,7 +210,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
   
   .nav-mobile-menu-button {
-    @apply sm:hidden p-2 rounded-md hover:bg-gray-100 hover:text-[var(--hover-green)] transition-colors;
+    @apply sm:hidden p-2 rounded-md bg-transparent hover:bg-transparent hover:text-[var(--hover-green)] transition-colors;
   }
   
   .nav-mobile-menu-icon {
@@ -234,7 +234,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
   
   .nav-mobile-close-button {
-    @apply p-2 rounded-md hover:bg-gray-100 hover:text-[var(--hover-green)] transition-colors;
+    @apply p-2 rounded-md bg-transparent hover:bg-transparent hover:text-[var(--hover-green)] transition-colors;
   }
   
   .nav-mobile-close-icon {
@@ -1076,3 +1076,13 @@ h1, h2, h3, h4, h5, h6, .h7 {
 .btn-black:focus-visible, .page-view-all-button:focus-visible { outline: 2px solid var(--hover-green); outline-offset: 3px; }
 .btn-black:disabled { opacity: 0.5; cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .btn-black, .page-view-all-button { transition: none; } }
+
+/* Nav icon buttons: icon colour changes on hover, never a container fill */
+.nav-mobile-menu-button,
+.nav-mobile-close-button { background: transparent !important; box-shadow: none; }
+.nav-mobile-menu-button:hover,
+.nav-mobile-menu-button:focus,
+.nav-mobile-menu-button:active,
+.nav-mobile-close-button:hover,
+.nav-mobile-close-button:focus,
+.nav-mobile-close-button:active { background: transparent !important; }
