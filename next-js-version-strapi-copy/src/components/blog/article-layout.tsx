@@ -45,7 +45,7 @@ export function ArticleLayout({ breadcrumb, title, cover, headings, children }: 
             <h1 className={styles.title}>{title}</h1>
           </header>
           {coverSrc ? (
-            <div className={`${styles.cover} ${styles.enter}`} style={{ "--i": 1 } as React.CSSProperties}>
+            <div className={`${styles.cover} ${styles.enter}`} style={{ "--i": 1, ...(cover?.backdrop ? { background: cover.backdrop } : {}) } as React.CSSProperties}>
               <Image src={coverSrc} alt={cover?.alternativeText ?? ""} fill priority sizes="(min-width: 1024px) 832px, 100vw" />
             </div>
           ) : null}

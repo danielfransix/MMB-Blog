@@ -11,6 +11,8 @@ export type StrapiMedia = {
   height?: number | null;
   mime?: string | null;
   formats?: Record<string, { url: string; width: number; height: number }> | null;
+  /** Opaque light backdrop for transparent images (set server-side, see lib/backdrop.ts). */
+  backdrop?: string | null;
 };
 
 /** Every dynamic-zone entry arrives as { __component: "sections.quote", id, ...fields } with media populated. */

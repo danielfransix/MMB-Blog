@@ -7,6 +7,7 @@ interface HeroPost {
   title: string;
   href: string;
   imageSrc: string;
+  backdrop?: string | null;
 }
 
 interface HeroCarouselProps {
@@ -62,7 +63,7 @@ export default function HeroCarousel({ posts }: HeroCarouselProps) {
         >
           {displayPosts.map((post) => (
             <div key={post.id} className="w-[72vw] flex-shrink-0 snap-start md:w-[35vw]">
-              <HeroCard title={post.title} href={post.href} imageSrc={post.imageSrc} />
+              <HeroCard title={post.title} href={post.href} imageSrc={post.imageSrc} backdrop={post.backdrop} />
             </div>
           ))}
         </div>

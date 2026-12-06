@@ -16,6 +16,7 @@ export default async function Home() {
     title: post.title,
     href: `/blog/${post.slug}`,
     imageSrc: getStrapiMedia(post.thumbnail?.url) || "/img/logo.jpg",
+    backdrop: post.thumbnail?.backdrop ?? null,
   }));
 
   return (

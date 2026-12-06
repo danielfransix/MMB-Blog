@@ -1,6 +1,7 @@
 import { draftMode } from "next/headers";
 import { cache } from "react";
 import { fetchAPI, getStrapiMedia } from "./strapi";
+import { backdropFor } from "./backdrop";
 import type { BlockBase, PostSummary } from "./content-types";
 
 export type BlogPost = PostSummary & {
@@ -82,7 +83,14 @@ async function list<T>(path: string, params: Record<string, unknown> = {}, draft
     sort: ["publishedAt:desc", "slug:asc"],
     ...params,
   });
-  return mapCover(fixMedia((json?.data ?? []) as T[]));
+  const entries = mapCover(fixMedia((json?.data ?? []) as T[]));
+  await Promise.all(
+    entries.map(async (e) => {
+      const t = (e as { thumbnail?: { url?: string; backdrop?: string | null } | null }).thumbnail;
+      if (t?.url) t.backdrop = await backdropFor(t.url);
+    }),
+  );
+  return entries;
 }
 
 export type AboutPage = { title: string; summary?: string | null; blocks: BlockBase[] };

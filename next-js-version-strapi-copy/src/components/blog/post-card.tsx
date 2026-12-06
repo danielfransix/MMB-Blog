@@ -9,17 +9,19 @@ export type PostCardProps = {
   title: string;
   imageSrc?: string | null;
   imageAlt?: string;
+  /** Opaque backdrop colour for transparent images. */
+  backdrop?: string | null;
   /** "grid" is the standard card; "hero" is the same card with a larger title for carousels. */
   variant?: "grid" | "hero";
   priority?: boolean;
 };
 
 /** The one card used everywhere (blog, projects, home, hero): framed 3:2 image plus title. */
-export function PostCard({ href, title, imageSrc, imageAlt = "", variant = "grid", priority = false }: PostCardProps) {
+export function PostCard({ href, title, imageSrc, imageAlt = "", backdrop, variant = "grid", priority = false }: PostCardProps) {
   return (
     <article className={styles.card}>
       <Link href={href} className={styles.cardLink}>
-        <div className={styles.cardMedia}>
+        <div className={styles.cardMedia} style={backdrop ? { background: backdrop } : undefined}>
           {imageSrc ? (
             <Image
               src={imageSrc}
@@ -46,6 +48,7 @@ export function BlogPostCard({ post, base = "/blog" }: BlogPostCardProps) {
       title={post.title}
       imageSrc={post.thumbnail ? getStrapiMedia(post.thumbnail.url) : null}
       imageAlt={post.thumbnail?.alternativeText ?? ""}
+      backdrop={post.thumbnail?.backdrop}
     />
   );
 }
