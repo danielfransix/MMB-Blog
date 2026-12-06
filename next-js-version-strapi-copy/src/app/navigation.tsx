@@ -6,7 +6,6 @@ import SearchOverlay from "../components/SearchOverlay";
 
 const MenuItems = ({ isMobile = false, onClose }: { isMobile?: boolean; onClose?: () => void }) => {
   const menuItems = [
-    { name: "Home", href: LINKS.NAV_HOME },
     { name: "Blog", href: LINKS.NAV_BLOG },
     { name: "Projects", href: LINKS.NAV_PROJECTS },
     { name: "About", href: LINKS.NAV_ABOUT },
