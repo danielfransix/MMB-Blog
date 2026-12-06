@@ -30,10 +30,18 @@ Typecheck, ESLint and text-style check clean; production build clean. Local smok
 `/about`, `/contact`, `/search` (hit, miss, empty), `/robots.txt`, `/sitemap.xml` return 200; unknown slug 404;
 legacy `/posts/*` redirects; contact validation, honeypot and bad preview secret behave; security headers present.
 
-## Known and not fixed
+## Second pass (everything that was left)
 
-- `postcss` (bundled inside Next) and `@tailwindcss/typography`: 4 moderate/high advisories remain. Both are
-  build-time only and need a major upgrade of Next or Tailwind typography; revisit on the next Next release.
-- Strapi (`cms`): 5 advisories in transitive dependencies; fixing needs `--force` major bumps. Admin is behind login.
-- The contact rate limit is in-memory, so it resets on deploy and is per-process.
+- Removed six unused packages (`@babel/runtime`, `@iconify/react`, `@radix-ui/react-navigation-menu`,
+  `@tailwindcss/typography`, `@locator/*`) and forced the PostCSS copy bundled inside Next to a patched version.
+  `npm audit --omit=dev` for the web app is now **0 vulnerabilities**; typecheck, lint and production build pass.
+
+## Known and deliberately not changed
+
+- **Strapi (`cms`)**: advisories in transitive dependencies of Strapi 5.33.4. They are only reachable through the
+  admin or build tooling, not the public site. Bumping them means moving Strapi itself, which can change the content
+  schema and admin; do that as a planned upgrade with a database backup (the nightly backup already exists), not as a
+  drive-by fix. Re-run `npm audit` in `cms` after each Strapi release.
+- The contact rate limit is in-memory (per process, reset on deploy). Fine for one server; move to Redis if the site
+  is ever scaled out.
 - Production Strapi has no Social Link entry, so the footer is hidden until one is saved.
