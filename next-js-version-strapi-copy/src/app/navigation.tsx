@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import styles from "./navigation.module.css";
 import { LINKS } from "../config/links";
 import SearchOverlay from "../components/SearchOverlay";
 
@@ -7,6 +8,7 @@ const MenuItems = ({ isMobile = false, onClose }: { isMobile?: boolean; onClose?
   const menuItems = [
     { name: "Home", href: LINKS.NAV_HOME },
     { name: "Blog", href: LINKS.NAV_BLOG },
+    { name: "Projects", href: LINKS.NAV_PROJECTS },
     { name: "About", href: LINKS.NAV_ABOUT },
     { name: "Contact", href: LINKS.NAV_CONTACT }
   ];
@@ -23,7 +25,7 @@ const MenuItems = ({ isMobile = false, onClose }: { isMobile?: boolean; onClose?
             key={item.name}
             href={item.href}
             onClick={handleClick}
-            className="nav-mobile-menu-link"
+            className={`nav-mobile-menu-link ${styles.link}`}
           >
             {item.name}
           </a>
@@ -55,6 +57,13 @@ export function Navigation() {
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
 
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsMobileMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isMobileMenuOpen]);
+
   const closeMobileMenu = () => {
     setIsMobileMenuOpen(false);
   };
@@ -74,6 +83,8 @@ export function Navigation() {
         <div className="nav-actions-container">
           {/* Search Icon */}
           <svg
+            role="button"
+            aria-label="Search"
             width="24"
             height="24"
             viewBox="0 0 30 30"
@@ -90,7 +101,7 @@ export function Navigation() {
           {/* Mobile Menu Button */}
           <button
             onClick={toggleMobileMenu}
-            className="nav-mobile-menu-button"
+            className="nav-mobile-menu-button hover:bg-transparent"
             aria-label="Toggle mobile menu"
           >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" className="nav-mobile-menu-icon">
@@ -110,14 +121,19 @@ export function Navigation() {
       />
 
       {/* Mobile Menu Overlay */}
-      {isMobileMenuOpen && (
-        <div className="nav-mobile-overlay" onClick={closeMobileMenu}>
-          <div className="nav-mobile-panel" onClick={(e) => e.stopPropagation()}>
+      {(
+        <div
+          className={`sm:hidden ${styles.overlay} ${isMobileMenuOpen ? styles.overlayOpen : ""}`}
+          onClick={closeMobileMenu}
+          aria-hidden={!isMobileMenuOpen}
+          inert={!isMobileMenuOpen}
+        >
+          <div className={styles.panel} onClick={(e) => e.stopPropagation()}>
             <div className="nav-mobile-header">
               <span className="nav-mobile-title">Menu</span>
               <button
                 onClick={closeMobileMenu}
-                className="nav-mobile-close-button"
+                className="nav-mobile-close-button hover:bg-transparent"
                 aria-label="Close menu"
               >
                 <svg className="nav-mobile-close-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_sections_comparison",
+  "info": {
+    "displayName": "Before and after",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "before": {
+      "type": "component",
+      "component": "fields.media-item",
+      "repeatable": false,
+      "required": true
+    },
+    "after": {
+      "type": "component",
+      "component": "fields.media-item",
+      "repeatable": false,
+      "required": true
+    },
+    "caption": {
+      "type": "string"
+    },
+    "showCaption": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

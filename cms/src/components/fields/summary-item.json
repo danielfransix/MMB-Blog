@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_fields_summary_item",
+  "info": {
+    "displayName": "Summary item"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "body": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

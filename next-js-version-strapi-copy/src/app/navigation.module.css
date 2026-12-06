@@ -1,0 +1,21 @@
+@reference "./globals.css";
+/* Mobile menu: floating panel with equal top/side insets. Colors match existing nav (gray-700 / --hover-green). */
+.overlay { position: fixed; inset: 0; z-index: 50; background: transparent; opacity: 0; pointer-events: none; transition: opacity 180ms ease; }
+.overlayOpen { opacity: 1; pointer-events: auto; }
+.panel {
+  position: absolute; top: 0.75rem; left: 0.75rem; right: 0.75rem;
+  background: #fff; border: 1px solid #e5e7eb; border-radius: 2px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+  transform: translateY(-8px) scale(0.98); transform-origin: top right;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.overlayOpen .panel { transform: none; }
+.link { color: #374151; @apply type-text-lg-medium; transition: color 150ms; background: none; }
+.link:focus-visible { outline: 2px solid var(--hover-green); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .link:hover { color: var(--hover-green); background: none; text-decoration: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overlay, .panel { transition: none; }
+  .panel { transform: none; }
+}

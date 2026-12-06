@@ -59,3 +59,10 @@ Feel free to check out the [Strapi GitHub repository](https://github.com/strapi/
 ---
 
 <sub>🤫 Psst! [Strapi is hiring](https://strapi.io/careers).</sub>
+
+## Local setup, preview and seeding
+
+- Copy `.env.example` to `.env` and fill secrets. SQLite is the default; for Postgres set `DATABASE_CLIENT=postgres` plus `DATABASE_URL` (or the `DATABASE_*` fields).
+- Preview: set `CLIENT_URL` (default `http://localhost:3000`) and a `PREVIEW_SECRET` that matches the Next.js app. The admin Preview button opens `${CLIENT_URL}/api/preview?secret=...&type=blog|project&slug=...&status=draft|published`.
+- `SEED_CONTENT=true` on startup seeds draft categories, blog posts and projects with a placeholder thumbnail. Nothing is published.
+- On bootstrap the Public role is granted read access (find/findOne) to blog posts, categories and projects.

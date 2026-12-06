@@ -23,7 +23,7 @@ export default function PostCard({ title, href, imageSrc, publishedDate, dateTim
           />
         </div>
         <div className="post-card-content">
-          <h3 className="post-card-title group-hover:text-[var(--hover-green)] font-title line-clamp-2">
+          <h3 className="post-card-title group-hover:text-[var(--hover-green)] line-clamp-2">
             {title}
           </h3>
           <p className="post-card-date">

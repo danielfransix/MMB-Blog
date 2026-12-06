@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_sections_image_callout",
+  "info": {
+    "displayName": "Image callout",
+    "icon": "landscape"
+  },
+  "options": {},
+  "attributes": {
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ],
+      "required": true
+    },
+    "title": {
+      "type": "string"
+    },
+    "showTitle": {
+      "type": "boolean",
+      "default": true
+    },
+    "body": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

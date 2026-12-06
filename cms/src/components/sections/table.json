@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_sections_table",
+  "info": {
+    "displayName": "Table",
+    "icon": "grid"
+  },
+  "options": {},
+  "attributes": {
+    "caption": {
+      "type": "string"
+    },
+    "showCaption": {
+      "type": "boolean",
+      "default": true
+    },
+    "columns": {
+      "type": "component",
+      "component": "fields.table-column",
+      "repeatable": true,
+      "required": true,
+      "min": 1
+    },
+    "rows": {
+      "type": "component",
+      "component": "fields.table-row",
+      "repeatable": true,
+      "required": true,
+      "min": 1
+    }
+  }
+}

@@ -74,12 +74,12 @@ export default function CommentForm({
             className="w-15 h-15"
           />
           <div className="text-center space-y-2">
-            <h4 className="text-lg font-semibold text-green-600">Comment Posted Successfully!</h4>
-            <p className="text-gray-600 text-sm">Your comment has been added and is now visible.</p>
+            <h4 className="type-title-lg text-green-600">Comment Posted Successfully!</h4>
+            <p className="text-gray-600 type-text-sm-medium">Your comment has been added and is now visible.</p>
           </div>
           <button
             onClick={resetForm}
-            className="px-4 py-2 bg-black text-white hover:bg-green-500 hover:text-black transition-colors rounded-[2px] text-sm"
+            className="btn-black"
           >
             Add Another Comment
           </button>
@@ -101,12 +101,12 @@ export default function CommentForm({
             className="w-15 h-15"
           />
           <div className="text-center space-y-2">
-            <h4 className="text-lg font-semibold text-red-600">Comment Failed to Post</h4>
-            <p className="text-gray-600 text-sm">There was an error posting your comment. Please try again.</p>
+            <h4 className="type-title-lg text-red-600">Comment Failed to Post</h4>
+            <p className="text-gray-600 type-text-sm-medium">There was an error posting your comment. Please try again.</p>
           </div>
           <button
             onClick={resetForm}
-            className="px-4 py-2 bg-black text-white hover:bg-green-500 hover:text-black transition-colors rounded-[2px] text-sm"
+            className="btn-black"
           >
             Try Again
           </button>
@@ -178,7 +178,7 @@ export default function CommentForm({
           id="save-info"
           className="rounded"
         />
-        <label htmlFor="save-info" className="text-sm text-gray-600">
+        <label htmlFor="save-info" className="type-text-sm-medium text-gray-600">
           Save my name and email in this browser for the next time I comment.
         </label>
       </div>
@@ -186,7 +186,7 @@ export default function CommentForm({
       <div className="flex gap-2">
         <button
           type="submit"
-          className="px-6 py-2 bg-black text-white hover:bg-green-500 hover:text-black transition-colors rounded-[2px]"
+          className="btn-black"
         >
           {submitButtonText}
         </button>

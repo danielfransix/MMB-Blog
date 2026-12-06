@@ -1,0 +1,26 @@
+@reference "../../app/globals.css";
+.page { --page-gutter: 1.5rem; width: 100%; max-width: 1296px; margin-inline: auto; padding: 3rem 1.5rem 6rem; }
+@media (min-width: 768px) { .page { --page-gutter: 3rem; padding-inline: 3rem; } }
+.header { display: grid; gap: 1rem; max-width: 52rem; margin-block-end: 2.5rem; }
+.title { @apply type-title-5xl; margin: 0; font-size: clamp(2rem, 5vw, 3.25rem); /* fluid */ line-height: 1.15; /* fluid */ }
+.summary { @apply type-text-lg-medium; margin: 0; color: var(--muted-foreground); }
+.cover { position: relative; aspect-ratio: 16 / 9; max-width: 52rem; margin-block-end: 3rem; overflow: hidden; border-radius: 2px; background: var(--muted); }
+.cover img { object-fit: cover; }
+.layout { display: block; }
+.main { min-width: 0; }
+.aside { display: contents; }
+.column { min-width: 0; max-width: 52rem; display: flex; flex-direction: column; gap: 2rem; }
+@media (min-width: 960px) and (orientation: landscape) {
+  .layout { display: grid; grid-template-columns: minmax(0, 52rem) 15rem; column-gap: 5rem; align-items: start; }
+  /* Top padding lines "Table of Contents" up with the title, below the breadcrumb row. */
+  .aside { display: flex; flex-direction: column; gap: 1.5rem; position: sticky; top: var(--toc-top, 6rem); align-self: start; padding-block-start: 2.25rem; }
+}
+.share { margin-block-start: 1rem; }
+@media (max-width: 959px), (orientation: portrait) { .share { margin-block-end: 3.5rem; } .page { padding-block-end: 7rem; } }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 2.5rem 1.5rem; }
+.empty { padding: 4rem 0; text-align: center; color: var(--muted-foreground); }
+.listTitle { @apply type-title-5xl; margin: 0 0 2rem; font-size: clamp(2rem, 5vw, 3rem); /* fluid */ }
+@media (prefers-reduced-motion: no-preference) {
+  .enter { animation: rise 0.5s cubic-bezier(0.23, 1, 0.32, 1) both; animation-delay: calc(var(--i, 0) * 50ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+}

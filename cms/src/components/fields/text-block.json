@@ -1,0 +1,40 @@
+{
+  "collectionName": "components_fields_text_block",
+  "info": {
+    "displayName": "Text block",
+    "icon": "bold"
+  },
+  "options": {},
+  "attributes": {
+    "body": {
+      "type": "richtext",
+      "required": true
+    },
+    "size": {
+      "type": "enumeration",
+      "enum": [
+        "xs",
+        "sm",
+        "base",
+        "lg",
+        "xl",
+        "2xl",
+        "3xl",
+        "4xl"
+      ],
+      "default": "xl",
+      "required": true
+    },
+    "weight": {
+      "type": "enumeration",
+      "enum": [
+        "auto",
+        "medium",
+        "semibold",
+        "bold"
+      ],
+      "default": "auto",
+      "required": true
+    }
+  }
+}

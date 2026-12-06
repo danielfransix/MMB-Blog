@@ -1,0 +1,5 @@
+@reference "../../app/globals.css";
+.figure { display: grid; gap: 12px; min-width: 0; margin: 0; }
+.frame { position: relative; overflow: hidden; border-radius: 2px; background: var(--muted); }
+.image { display: block; width: 100%; height: auto; }
+.caption { color: var(--muted-foreground); @apply type-text-sm-medium; overflow-wrap: anywhere; }

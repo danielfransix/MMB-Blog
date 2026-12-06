@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_fields_table_row",
+  "info": {
+    "displayName": "Table row"
+  },
+  "options": {},
+  "attributes": {
+    "cells": {
+      "type": "component",
+      "component": "fields.table-cell",
+      "repeatable": true,
+      "required": true,
+      "min": 1
+    }
+  }
+}

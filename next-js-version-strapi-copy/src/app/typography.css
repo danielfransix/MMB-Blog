@@ -1,0 +1,48 @@
+/* MakeMeBeautiful text styles. Every piece of text uses one of these named styles; no raw text-*, font-weight,
+   leading-* or tracking-* utilities in components. The sizes match the existing site, so adopting them does not
+   change the look.
+
+   type-text-{size}-{medium|semibold|bold}   body face (Manrope): paragraphs, labels, captions, UI text
+   type-title-{size}                         title face (Cal Sans): headings, card titles, buttons
+
+   Sizes: xs sm base lg xl 2xl 3xl 4xl 5xl 6xl. Buttons use type-title-sm (one level below base). */
+@utility type-text-xs-medium { font-family: var(--font-sans); font-size: 0.75rem; line-height: 1.6; letter-spacing: 0em; font-weight: 500; }
+@utility type-text-xs-semibold { font-family: var(--font-sans); font-size: 0.75rem; line-height: 1.6; letter-spacing: 0em; font-weight: 600; }
+@utility type-text-xs-bold { font-family: var(--font-sans); font-size: 0.75rem; line-height: 1.6; letter-spacing: 0em; font-weight: 700; }
+@utility type-title-xs { font-family: var(--font-title); font-size: 0.75rem; line-height: 1.3; letter-spacing: 0em; font-weight: 600; }
+@utility type-text-sm-medium { font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.6; letter-spacing: 0em; font-weight: 500; }
+@utility type-text-sm-semibold { font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.6; letter-spacing: 0em; font-weight: 600; }
+@utility type-text-sm-bold { font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.6; letter-spacing: 0em; font-weight: 700; }
+@utility type-title-sm { font-family: var(--font-title); font-size: 0.875rem; line-height: 1.3; letter-spacing: 0em; font-weight: 600; }
+@utility type-text-base-medium { font-family: var(--font-sans); font-size: 1rem; line-height: 1.6; letter-spacing: 0em; font-weight: 500; }
+@utility type-text-base-semibold { font-family: var(--font-sans); font-size: 1rem; line-height: 1.6; letter-spacing: 0em; font-weight: 600; }
+@utility type-text-base-bold { font-family: var(--font-sans); font-size: 1rem; line-height: 1.6; letter-spacing: 0em; font-weight: 700; }
+@utility type-title-base { font-family: var(--font-title); font-size: 1rem; line-height: 1.3; letter-spacing: 0em; font-weight: 600; }
+@utility type-text-lg-medium { font-family: var(--font-sans); font-size: 1.125rem; line-height: 1.6; letter-spacing: 0em; font-weight: 500; }
+@utility type-text-lg-semibold { font-family: var(--font-sans); font-size: 1.125rem; line-height: 1.6; letter-spacing: 0em; font-weight: 600; }
+@utility type-text-lg-bold { font-family: var(--font-sans); font-size: 1.125rem; line-height: 1.6; letter-spacing: 0em; font-weight: 700; }
+@utility type-title-lg { font-family: var(--font-title); font-size: 1.125rem; line-height: 1.3; letter-spacing: 0em; font-weight: 600; }
+@utility type-text-xl-medium { font-family: var(--font-sans); font-size: 1.25rem; line-height: 1.45; letter-spacing: -0.01em; font-weight: 500; }
+@utility type-text-xl-semibold { font-family: var(--font-sans); font-size: 1.25rem; line-height: 1.45; letter-spacing: -0.01em; font-weight: 600; }
+@utility type-text-xl-bold { font-family: var(--font-sans); font-size: 1.25rem; line-height: 1.45; letter-spacing: -0.01em; font-weight: 700; }
+@utility type-title-xl { font-family: var(--font-title); font-size: 1.25rem; line-height: 1.45; letter-spacing: -0.01em; font-weight: 600; }
+@utility type-text-2xl-medium { font-family: var(--font-sans); font-size: 1.5rem; line-height: 1.35; letter-spacing: -0.015em; font-weight: 500; }
+@utility type-text-2xl-semibold { font-family: var(--font-sans); font-size: 1.5rem; line-height: 1.35; letter-spacing: -0.015em; font-weight: 600; }
+@utility type-text-2xl-bold { font-family: var(--font-sans); font-size: 1.5rem; line-height: 1.35; letter-spacing: -0.015em; font-weight: 700; }
+@utility type-title-2xl { font-family: var(--font-title); font-size: 1.5rem; line-height: 1.35; letter-spacing: -0.015em; font-weight: 600; }
+@utility type-text-3xl-medium { font-family: var(--font-sans); font-size: 1.875rem; line-height: 1.25; letter-spacing: -0.02em; font-weight: 500; }
+@utility type-text-3xl-semibold { font-family: var(--font-sans); font-size: 1.875rem; line-height: 1.25; letter-spacing: -0.02em; font-weight: 600; }
+@utility type-text-3xl-bold { font-family: var(--font-sans); font-size: 1.875rem; line-height: 1.25; letter-spacing: -0.02em; font-weight: 700; }
+@utility type-title-3xl { font-family: var(--font-title); font-size: 1.875rem; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; }
+@utility type-text-4xl-medium { font-family: var(--font-sans); font-size: 2.25rem; line-height: 1.2; letter-spacing: -0.025em; font-weight: 500; }
+@utility type-text-4xl-semibold { font-family: var(--font-sans); font-size: 2.25rem; line-height: 1.2; letter-spacing: -0.025em; font-weight: 600; }
+@utility type-text-4xl-bold { font-family: var(--font-sans); font-size: 2.25rem; line-height: 1.2; letter-spacing: -0.025em; font-weight: 700; }
+@utility type-title-4xl { font-family: var(--font-title); font-size: 2.25rem; line-height: 1.2; letter-spacing: -0.025em; font-weight: 600; }
+@utility type-text-5xl-medium { font-family: var(--font-sans); font-size: 3rem; line-height: 1.1; letter-spacing: -0.025em; font-weight: 500; }
+@utility type-text-5xl-semibold { font-family: var(--font-sans); font-size: 3rem; line-height: 1.1; letter-spacing: -0.025em; font-weight: 600; }
+@utility type-text-5xl-bold { font-family: var(--font-sans); font-size: 3rem; line-height: 1.1; letter-spacing: -0.025em; font-weight: 700; }
+@utility type-title-5xl { font-family: var(--font-title); font-size: 3rem; line-height: 1.1; letter-spacing: -0.025em; font-weight: 600; }
+@utility type-text-6xl-medium { font-family: var(--font-sans); font-size: 3.75rem; line-height: 1.05; letter-spacing: -0.03em; font-weight: 500; }
+@utility type-text-6xl-semibold { font-family: var(--font-sans); font-size: 3.75rem; line-height: 1.05; letter-spacing: -0.03em; font-weight: 600; }
+@utility type-text-6xl-bold { font-family: var(--font-sans); font-size: 3.75rem; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; }
+@utility type-title-6xl { font-family: var(--font-title); font-size: 3.75rem; line-height: 1.05; letter-spacing: -0.03em; font-weight: 600; }

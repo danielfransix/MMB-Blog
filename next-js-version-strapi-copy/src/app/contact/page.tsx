@@ -6,7 +6,7 @@ import { fetchAPI } from "../../lib/strapi";
 export default async function Contact() {
   let socialLinks = null;
   try {
-      const socialData = await fetchAPI("/social-link");
+      const socialData = await fetchAPI<{ data?: { attributes?: Record<string, string | undefined> } }>("/social-link");
       socialLinks = socialData?.data?.attributes;
   } catch (error) {
       console.error("Failed to fetch social links:", error);

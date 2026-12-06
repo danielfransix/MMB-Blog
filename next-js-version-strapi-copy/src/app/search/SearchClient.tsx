@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import PostCard from "../../components/PostCard";
 import Link from "next/link";
@@ -18,8 +18,10 @@ export interface SearchResult {
   matchType: 'title' | 'excerpt' | 'category' | 'author' | 'content';
 }
 
+export type SearchPost = Omit<SearchResult, 'matchType'>;
+
 interface SearchClientProps {
-  initialPosts: any[];
+  initialPosts: SearchPost[];
 }
 
 export default function SearchContent({ initialPosts }: SearchClientProps) {
@@ -30,7 +32,7 @@ export default function SearchContent({ initialPosts }: SearchClientProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState(query);
 
-  const performSearch = (searchTerm: string) => {
+  const performSearch = useCallback((searchTerm: string) => {
     if (!searchTerm.trim()) {
       setSearchResults([]);
       return;
@@ -43,7 +45,7 @@ export default function SearchContent({ initialPosts }: SearchClientProps) {
     const results: SearchResult[] = [];
     const searchLower = searchTerm.toLowerCase();
 
-    allPosts.forEach(post => {
+    allPosts.forEach((post) => {
       const matches: SearchResult[] = [];
       
       // Search in title (highest priority)
@@ -93,7 +95,7 @@ export default function SearchContent({ initialPosts }: SearchClientProps) {
 
     setSearchResults(results);
     setIsLoading(false);
-  };
+  }, [initialPosts]);
 
   useEffect(() => {
     // When initialPosts change (e.g. from server-side search), re-run client filtering/sorting
@@ -104,7 +106,7 @@ export default function SearchContent({ initialPosts }: SearchClientProps) {
       setSearchQuery(query);
       performSearch(query);
     }
-  }, [query, initialPosts]);
+  }, [query, performSearch]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -129,7 +131,7 @@ export default function SearchContent({ initialPosts }: SearchClientProps) {
     <div className="search-page-container">
       <div className="search-page-content">
         <div className="search-page-header">
-          <nav className="text-sm mb-4">
+          <nav className="type-text-sm-medium mb-4">
             <Link href="/" className="text-gray-600 hover:text-[var(--hover-green)] transition-colors">
               Home
             </Link>
@@ -177,23 +179,23 @@ export default function SearchContent({ initialPosts }: SearchClientProps) {
                 <h3 className="search-page-no-results-title">No results found</h3>
                 <p className="search-page-no-results-text">Try searching with different keywords or check your spelling.</p>
                 <div className="mt-6">
-                  <h4 className="text-sm text-gray-700 mb-3">Popular categories:</h4>
+                  <h4 className="type-text-sm-medium text-gray-700 mb-3">Popular categories:</h4>
                   <div className="flex flex-wrap gap-2">
                     <button 
                       onClick={() => { setSearchQuery('Technology'); performSearch('Technology'); }} 
-                      className="px-3 py-1 bg-gray-100 hover:bg-[var(--hover-green)] hover:text-white rounded-[2px] text-sm transition-colors"
+                      className="px-3 py-1 bg-gray-100 hover:bg-[var(--hover-green)] hover:text-white rounded-[2px] type-text-sm-medium transition-colors"
                     >
                       Technology
                     </button>
                     <button 
                       onClick={() => { setSearchQuery('Design'); performSearch('Design'); }} 
-                      className="px-3 py-1 bg-gray-100 hover:bg-[var(--hover-green)] hover:text-white rounded-[2px] text-sm transition-colors"
+                      className="px-3 py-1 bg-gray-100 hover:bg-[var(--hover-green)] hover:text-white rounded-[2px] type-text-sm-medium transition-colors"
                     >
                       Design
                     </button>
                     <button 
                       onClick={() => { setSearchQuery('Development'); performSearch('Development'); }} 
-                      className="px-3 py-1 bg-gray-100 hover:bg-[var(--hover-green)] hover:text-white rounded-[2px] text-sm transition-colors"
+                      className="px-3 py-1 bg-gray-100 hover:bg-[var(--hover-green)] hover:text-white rounded-[2px] type-text-sm-medium transition-colors"
                     >
                       Development
                     </button>
@@ -213,7 +215,7 @@ export default function SearchContent({ initialPosts }: SearchClientProps) {
                 </g>
               </svg>
             </div>
-            <h2 className="text-2xl font-semibold text-gray-700 mb-4">Start your search</h2>
+            <h2 className="type-title-2xl text-gray-700 mb-4">Start your search</h2>
             <p className="text-gray-500">Enter keywords to find blog posts, categories, or authors.</p>
           </div>
         )}
@@ -223,7 +225,7 @@ export default function SearchContent({ initialPosts }: SearchClientProps) {
             {searchResults.map((result) => (
               <div key={result.id} className="relative">
                 <div className="absolute top-2 left-2 z-10">
-                  <span className="px-2 py-1 bg-black text-white text-xs rounded-[2px]">
+                  <span className="px-2 py-1 bg-black text-white type-text-xs-medium rounded-[2px]">
                     {getMatchTypeLabel(result.matchType)}
                   </span>
                 </div>

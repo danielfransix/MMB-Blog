@@ -17,8 +17,25 @@
       "required": true,
       "unique": true
     },
-    "content": {
-      "type": "blocks"
+    "summary": {
+      "type": "text"
+    },
+    "blocks": {
+      "type": "dynamiczone",
+      "components": [
+        "sections.rich-text",
+        "sections.heading",
+        "sections.image",
+        "sections.quote",
+        "sections.callout",
+        "sections.summary",
+        "sections.table",
+        "sections.comparison",
+        "sections.media-carousel",
+        "sections.video",
+        "sections.image-callout",
+        "sections.related-links"
+      ]
     }
   }
 }

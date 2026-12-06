@@ -1,0 +1,35 @@
+{
+  "collectionName": "components_sections_heading",
+  "info": {
+    "displayName": "Heading",
+    "icon": "hashtag"
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "string",
+      "required": true
+    },
+    "level": {
+      "type": "enumeration",
+      "enum": [
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6"
+      ],
+      "default": "h2",
+      "required": true
+    },
+    "size": {
+      "type": "enumeration",
+      "enum": [
+        "compact",
+        "small"
+      ],
+      "default": "compact",
+      "required": true
+    }
+  }
+}

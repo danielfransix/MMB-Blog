@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_sections_image",
+  "info": {
+    "displayName": "Image",
+    "icon": "picture"
+  },
+  "options": {},
+  "attributes": {
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ],
+      "required": true
+    },
+    "caption": {
+      "type": "string"
+    },
+    "showCaption": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./typography.css";
 
 @layer base {
   body {
@@ -135,10 +136,6 @@ h1, h2, h3, h4, h5, h6, .h7 {
   body {
     @apply bg-background text-foreground;
   }
-
-  h1, h2, h3, h4, h5, h6 {
-    line-height: 150%;
-  }
 }
 
 @layer utilities {
@@ -177,7 +174,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
   
   .nav-mobile-menu-link {
-    @apply text-gray-700 hover:text-[var(--hover-green)] font-medium transition-colors text-lg;
+    @apply text-gray-700 hover:text-[var(--hover-green)] type-text-lg-medium transition-colors;
   }
   
   .nav-desktop-menu-container {
@@ -185,11 +182,11 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
   
   .nav-desktop-menu-link {
-    @apply text-gray-700 hover:text-[var(--hover-green)] font-medium transition-colors;
+    @apply text-gray-700 hover:text-[var(--hover-green)] type-text-base-medium transition-colors;
   }
   
   .nav-desktop-menu-text {
-    @apply text-sm;
+    @apply type-text-sm-medium;
   }
   
   .nav-main-container {
@@ -201,7 +198,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
   
   .nav-logo-link {
-    @apply font-title text-xl font-bold text-gray-800 hover:text-[var(--hover-green)] transition-colors;
+    @apply type-title-xl text-gray-800 hover:text-[var(--hover-green)] transition-colors;
   }
   
   .nav-actions-container {
@@ -233,7 +230,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
   
   .nav-mobile-title {
-    @apply text-lg font-bold text-gray-800;
+    @apply type-text-lg-bold text-gray-800;
   }
   
   .nav-mobile-close-button {
@@ -266,11 +263,11 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
   
   .page-title-main {
-    @apply font-title text-3xl;
+    @apply type-title-3xl;
   }
   
   .page-title-large {
-    @apply font-title text-4xl;
+    @apply type-title-4xl;
   }
 
   .about-page-header {
@@ -371,7 +368,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
   
   .blog-post-title {
-    @apply font-title text-4xl md:text-5xl font-bold mb-4;
+    @apply type-title-4xl md:type-title-5xl mb-4;
   }
   
   .blog-post-author-info {
@@ -397,7 +394,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   
 
   .blog-post-excerpt {
-    @apply text-lg text-gray-700 mb-6;
+    @apply type-text-lg-medium text-gray-700 mb-6;
   }
   
   .blog-post-description {
@@ -414,7 +411,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
   
   .newsletter-title {
-    @apply font-title text-2xl font-bold mb-4;
+    @apply type-title-2xl mb-4;
   }
   
   .newsletter-subtitle {
@@ -422,7 +419,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
   
   .newsletter-success {
-    @apply text-green-600 font-medium;
+    @apply text-green-600 type-text-base-medium;
   }
   
   .newsletter-form {
@@ -443,7 +440,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
   
   .comments-title {
-    @apply font-title text-2xl font-bold mb-6;
+    @apply type-title-2xl mb-6;
   }
   
   .comments-form {
@@ -479,7 +476,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
   
   .comments-checkbox-label {
-    @apply text-sm text-gray-600;
+    @apply type-text-sm-medium text-gray-600;
   }
   
   .comments-submit-button {
@@ -500,7 +497,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
   
   .next-read-title {
-    @apply font-sans text-3xl font-bold mb-8;
+    @apply type-text-3xl-bold mb-8;
   }
   
   .next-read-grid {
@@ -555,7 +552,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
   
   .tailwind-test-content-card {
-    @apply rounded-xl bg-white p-10 text-sm/7 text-gray-700 dark:bg-gray-950 dark:text-gray-300;
+    @apply rounded-xl bg-white p-10 type-text-sm-medium text-gray-700 dark:bg-gray-950 dark:text-gray-300;
   }
   
   .tailwind-test-logo-light {
@@ -603,7 +600,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
   
   .tailwind-test-code {
-    @apply font-mono font-medium text-gray-950 dark:text-white;
+    @apply type-text-base-medium font-mono text-gray-950 dark:text-white;
   }
   
   .tailwind-test-conclusion {
@@ -620,7 +617,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
   
   .tailwind-test-cta-link-container {
-    @apply font-semibold font-sans;
+    @apply type-text-base-semibold;
   }
   
   .tailwind-test-cta-link {
@@ -666,12 +663,12 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
 
   .hero-card-title {
-    @apply font-title text-5xl md:text-4xl lg:text-5xl font-semibold leading-tight text-left transition-colors;
+    @apply type-title-5xl md:type-title-4xl lg:type-title-5xl text-left transition-colors;
   }
 
   @media (max-width: 767px) {
     .hero-card-title {
-      font-size: 2.25rem !important;
+      @apply type-title-4xl;
     }
   }
 
@@ -684,7 +681,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
 
   .hero-card-category {
-    @apply text-base;
+    @apply type-text-base-medium;
   }
 
   .hero-card-separator {
@@ -695,11 +692,11 @@ h1, h2, h3, h4, h5, h6, .h7 {
 
 
   .hero-card-date {
-    @apply text-base text-gray-600;
+    @apply type-text-base-medium text-gray-600;
   }
 
   .hero-card-description {
-    @apply text-base text-left line-clamp-3;
+    @apply type-text-base-medium text-left line-clamp-3;
   }
 
   .author-info-container {
@@ -719,7 +716,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
 
   .author-info-placeholder-text {
-    @apply text-gray-600 font-bold;
+    @apply text-gray-600 type-text-base-bold;
   }
 
   .author-info-name-container {
@@ -727,11 +724,11 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
 
   .author-info-name {
-    @apply font-medium;
+    @apply type-text-base-medium;
   }
 
   .author-info-date {
-    @apply text-gray-600 text-sm;
+    @apply text-gray-600 type-text-sm-medium;
   }
 
   .comment-container {
@@ -751,7 +748,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
 
   .comment-avatar-text {
-    @apply text-gray-600 font-bold text-sm;
+    @apply text-gray-600 type-text-sm-bold;
   }
 
   .comment-body {
@@ -763,11 +760,11 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
 
   .comment-author {
-    @apply font-medium;
+    @apply type-text-base-medium;
   }
 
   .comment-date {
-    @apply text-gray-500 text-sm;
+    @apply text-gray-500 type-text-sm-medium;
   }
 
   .comment-text {
@@ -779,7 +776,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
 
   .comment-action-button {
-    @apply text-sm text-gray-500 hover:text-gray-700;
+    @apply type-text-sm-medium text-gray-500 hover:text-gray-700;
   }
 
   .post-card-article {
@@ -804,11 +801,11 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
 
   .post-card-title {
-  @apply font-title text-xl font-semibold mb-2 transition-colors;
+  @apply type-title-xl mb-2 transition-colors;
 }
 
   .post-card-date {
-    @apply text-sm text-gray-600 mb-4;
+    @apply type-text-sm-medium text-gray-600 mb-4;
   }
 
   .post-card-read-link {
@@ -840,11 +837,11 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
 
   .search-title {
-    @apply text-xl font-semibold;
+    @apply type-text-xl-semibold;
   }
 
   .search-close-button {
-    @apply text-gray-500 hover:text-[var(--hover-green)] text-5xl p-2 -m-2 transition-colors;
+    @apply type-text-5xl-medium text-gray-500 hover:text-[var(--hover-green)] p-2 -m-2 transition-colors;
   }
 
   .search-input-container {
@@ -864,7 +861,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
 
   .search-results-text {
-    @apply text-sm text-gray-600;
+    @apply type-text-sm-medium text-gray-600;
   }
 
   /* Home component classes */
@@ -881,7 +878,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
 
   .home-logo-container {
-    @apply text-base;
+    @apply type-text-base-medium;
   }
 
   .home-social-container {
@@ -913,7 +910,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
 
   .home-brand-text {
-    @apply font-title font-bold;
+    @apply type-title-base;
   }
 
   .home-brand-dot {
@@ -945,7 +942,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
 
   .home-hero-title {
-    @apply font-title font-semibold text-3xl;
+    @apply type-title-3xl;
   }
 
   .home-meta-container {
@@ -970,7 +967,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
 
   .search-page-title {
-    @apply font-title text-4xl md:text-5xl font-bold mb-8 text-gray-900;
+    @apply type-title-4xl md:type-title-5xl mb-8 text-gray-900;
   }
 
   .search-page-input-container {
@@ -978,7 +975,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
 
   .search-page-input {
-    @apply w-full px-4 py-3 pr-12 border border-gray-300 rounded-[2px] text-lg focus:outline-none focus:ring-2 focus:ring-[var(--hover-green)] focus:border-transparent;
+    @apply w-full px-4 py-3 pr-12 border border-gray-300 rounded-[2px] type-text-lg-medium focus:outline-none focus:ring-2 focus:ring-[var(--hover-green)] focus:border-transparent;
   }
 
   .search-page-input-icon {
@@ -990,7 +987,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
 
   .search-page-results-count {
-    @apply text-gray-700 text-lg mb-6;
+    @apply text-gray-700 type-text-lg-medium mb-6;
   }
 
   .search-page-results-grid {
@@ -1002,7 +999,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
 
   .search-page-no-results-title {
-    @apply text-2xl font-semibold text-gray-700 mb-4;
+    @apply type-text-2xl-semibold text-gray-700 mb-4;
   }
 
   .search-page-no-results-text {
@@ -1014,7 +1011,7 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
 
   .search-page-loading-text {
-    @apply text-lg text-gray-600;
+    @apply type-text-lg-medium text-gray-600;
   }
 
   /* Search Overlay Updates */
@@ -1035,3 +1032,47 @@ h1, h2, h3, h4, h5, h6, .h7 {
     @apply pt-24 content-start min-h-screen grid grid-cols-1 lg:grid-cols-2 gap-12 items-start;
   }
 }
+
+/* ---- Buttons: one black style, modelled on the Daniel Fransix primary button (inset highlight, gentle gradient)
+   but squarer, with the same font and weight as titles. Unlayered so it wins over per-component utilities. ---- */
+.btn-black,
+.page-view-all-button,
+.pagination-nav-button,
+.newsletter-submit-button,
+.comments-submit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.875rem;
+  border-radius: 4px;
+  font-family: var(--font-title);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  background-color: #000;
+  color: #fff;
+  background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.04) 65%, transparent);
+  box-shadow: inset 0 1.4px 0 rgb(255 255 255 / 0.22), inset 0 -1.4px 0 rgb(0 0 0 / 0.35);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color 0.16s ease, background-color 0.16s ease, transform 0.1s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-black:hover:not(:disabled),
+  .page-view-all-button:hover,
+  .pagination-nav-button:hover:not(:disabled),
+  .newsletter-submit-button:hover,
+  .comments-submit-button:hover {
+    background-color: var(--hover-green);
+    color: #fff;
+    box-shadow: inset 0 1.4px 0 rgb(255 255 255 / 0.3), inset 0 -1.4px 0 color-mix(in srgb, var(--hover-green) 70%, #000);
+  }
+}
+.btn-black:active:not(:disabled), .page-view-all-button:active { transform: scale(0.97); }
+.btn-black:focus-visible, .page-view-all-button:focus-visible { outline: 2px solid var(--hover-green); outline-offset: 3px; }
+.btn-black:disabled { opacity: 0.5; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .btn-black, .page-view-all-button { transition: none; } }

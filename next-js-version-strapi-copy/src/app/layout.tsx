@@ -33,8 +33,8 @@ const dmMono = DM_Mono({
 });
 
 export default async function RootLayout({ children, }: Readonly<{ children: React.ReactNode }>) {
-  const socialData = await fetchAPI("/social-link");
-  const socialLinks = socialData?.data?.attributes || {};
+  const socialData = await fetchAPI<{ data?: Record<string, string | undefined> }>("/social-link");
+  const socialLinks = socialData?.data || {};
 
   return (
     <html lang="en" suppressHydrationWarning>

@@ -1,0 +1,44 @@
+{
+  "collectionName": "components_sections_video",
+  "info": {
+    "displayName": "Video player",
+    "icon": "play"
+  },
+  "options": {},
+  "attributes": {
+    "video": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "videos"
+      ],
+      "required": true
+    },
+    "poster": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "autoplay": {
+      "type": "boolean",
+      "default": false
+    },
+    "showControls": {
+      "type": "boolean",
+      "default": true
+    },
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "caption": {
+      "type": "string"
+    },
+    "showCaption": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

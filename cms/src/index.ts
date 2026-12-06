@@ -1,20 +1,28 @@
-// import type { Core } from '@strapi/strapi';
+import type { Core } from '@strapi/strapi';
+
+const configureFullWidthEntryForms = require('./content-manager-layouts');
+const organizeMedia = require('./organize-media');
+const validateTables = require('./validate-tables');
+const validateRelatedPosts = require('./validate-related-posts');
+const applyFieldHelp = require('./field-help');
+const setPublicPermissions = require('./permissions');
+const seed = require('./seed');
 
 export default {
-  /**
-   * An asynchronous register function that runs before
-   * your application is initialized.
-   *
-   * This gives you an opportunity to extend code.
-   */
-  register(/* { strapi }: { strapi: Core.Strapi } */) {},
+  register({ strapi }: { strapi: Core.Strapi }) {
+    validateTables.register({ strapi });
+    organizeMedia.register({ strapi });
+    validateRelatedPosts.register({ strapi });
+  },
 
-  /**
-   * An asynchronous bootstrap function that runs before
-   * your application gets started.
-   *
-   * This gives you an opportunity to set up your data model,
-   * run jobs, or perform some special logic.
-   */
-  bootstrap(/* { strapi }: { strapi: Core.Strapi } */) {},
+  async bootstrap({ strapi }: { strapi: Core.Strapi }) {
+    await setPublicPermissions(strapi);
+    await configureFullWidthEntryForms(strapi);
+    await applyFieldHelp(strapi);
+    await organizeMedia.organizeAll(strapi);
+
+    if (process.env.SEED_CONTENT === 'true') {
+      await seed({ strapi });
+    }
+  },
 };

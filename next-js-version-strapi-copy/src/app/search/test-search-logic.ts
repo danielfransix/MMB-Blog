@@ -49,9 +49,13 @@ const mockArticleNoMatch = {
   ]
 };
 
+interface TextNode { text?: string; children?: TextNode[] }
+interface TextBlock { __component: string; body?: TextNode[] }
+interface TextArticle { id?: number; title?: string; excerpt?: string; blocks?: TextBlock[] }
+
 // --- Logic to Test (Copied/Adapted from page.tsx) ---
 
-function extractTextFromRichText(nodes: any[]): string {
+function extractTextFromRichText(nodes: TextNode[]): string {
   if (!nodes || !Array.isArray(nodes)) return '';
   
   return nodes.map(node => {
@@ -65,7 +69,7 @@ function extractTextFromRichText(nodes: any[]): string {
   }).join(' ');
 }
 
-function extractTextFromBlocks(blocks: any[]): string {
+function extractTextFromBlocks(blocks: TextBlock[]): string {
   if (!blocks || !Array.isArray(blocks)) return '';
   
   return blocks.map(block => {
@@ -76,9 +80,9 @@ function extractTextFromBlocks(blocks: any[]): string {
   }).join(' ');
 }
 
-function filterArticles(articles: any[], query: string) {
+function filterArticles(articles: TextArticle[], query: string) {
   const searchLower = query.toLowerCase();
-  return articles.filter((post: any) => {
+  return articles.filter((post) => {
     if (post.title?.toLowerCase().includes(searchLower)) return true;
     if (post.excerpt?.toLowerCase().includes(searchLower)) return true;
     if (post.blocks) {

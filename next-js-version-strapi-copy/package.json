@@ -7,7 +7,11 @@
     "dev:turbo": "next dev --turbo",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "check:content": "node scripts/validate-content.mjs",
+    "check:smoke": "node scripts/check-smoke.mjs",
+    "check:text": "node scripts/check-text-styles.mjs"
   },
   "dependencies": {
     "@babel/runtime": "^7.28.2",

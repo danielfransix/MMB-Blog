@@ -1,62 +1,36 @@
-import { fetchAPI } from "../../lib/strapi";
-import { BlocksRenderer } from "@strapi/blocks-react-renderer";
+import type { Metadata } from "next";
 import ContactForm from "../../components/ContactForm";
+import { getAboutPage } from "@/lib/content";
+import { extractH2Headings } from "@/lib/headings";
+import { BlockRenderer } from "@/components/blog/block-renderer";
+import { ArticleLayout } from "@/components/blog/article-layout";
 
-async function getAboutPageData() {
-  try {
-    const data = await fetchAPI("/about-page", {
-      populate: "*",
-    });
-    return data?.data;
-  } catch (error) {
-    console.error("Error fetching about page:", error);
-    return null;
-  }
-}
+export const metadata: Metadata = { title: "About" };
 
 export default async function About() {
-  const strapiData = await getAboutPageData();
+  const about = await getAboutPage().catch(() => null);
 
-  // Fallback if Strapi is down or empty
-  if (!strapiData) {
+  if (!about) {
     return (
       <div className="page-main-container">
         <div className="content-container-wide py-20 text-center">
-          <h2 className="text-2xl font-bold text-red-500 mb-4">Failed to pull content</h2>
-          <p className="text-gray-600">
-            We are unable to load the About page content at this moment. 
-            Please check your connection or try again later.
-          </p>
+          <h2 className="type-title-2xl text-red-500 mb-4">Failed to pull content</h2>
+          <p className="text-gray-600">We are unable to load the About page content at this moment. Please check your connection or try again later.</p>
         </div>
       </div>
     );
   }
 
-  const { title, content } = strapiData;
-
   return (
-    <div className="page-main-container">
-      <section className="page-section-container">
-        <div className="page-content-wrapper">
-          <div className="page-content-inner">
-            <div className="content-container-wide">
-              <div className="about-page-header">
-                <h1 className="page-title-large">{title}</h1>
-              </div>
-              <div className="flex flex-col items-start gap-2">
-                <div className="w-full prose lg:prose-xl text-gray-600 leading-relaxed mb-4">
-                  {/* Render Strapi Blocks */}
-                  {content ? (
-                    <BlocksRenderer content={content} />
-                  ) : (
-                    <p>No content available.</p>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+    <>
+      <ArticleLayout
+        breadcrumb={null}
+        title={about.title}
+        summary={about.summary}
+        headings={extractH2Headings(about.blocks as never)}
+      >
+        <BlockRenderer blocks={about.blocks} relatedPosts={[]} />
+      </ArticleLayout>
 
       <section className="page-section-bg-gray">
         <div className="page-content-wrapper">
@@ -67,6 +41,6 @@ export default async function About() {
           </div>
         </div>
       </section>
-    </div>
+    </>
   );
 }

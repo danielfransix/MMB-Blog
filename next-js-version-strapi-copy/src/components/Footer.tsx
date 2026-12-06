@@ -1,5 +1,3 @@
-"use client";
-
 import { LINKS } from "../config/links";
 
 interface SocialLinks {

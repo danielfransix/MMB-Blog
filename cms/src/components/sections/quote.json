@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_sections_quote",
+  "info": {
+    "displayName": "Quote",
+    "icon": "quote"
+  },
+  "options": {},
+  "attributes": {
+    "texts": {
+      "type": "component",
+      "component": "fields.text-block",
+      "repeatable": true,
+      "required": true,
+      "min": 1
+    }
+  }
+}

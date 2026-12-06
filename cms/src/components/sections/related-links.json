@@ -1,0 +1,56 @@
+{
+  "collectionName": "components_sections_related_links",
+  "info": {
+    "displayName": "Related content",
+    "icon": "link"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "enumeration",
+      "enum": [
+        "manual",
+        "random"
+      ],
+      "default": "random"
+    },
+    "blogPosts": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::blog-post.blog-post",
+      "conditions": {
+        "visible": {
+          "===": [
+            {
+              "var": "mode"
+            },
+            "manual"
+          ]
+        }
+      }
+    },
+    "projects": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::project.project",
+      "conditions": {
+        "visible": {
+          "===": [
+            {
+              "var": "mode"
+            },
+            "manual"
+          ]
+        }
+      }
+    },
+    "items": {
+      "type": "component",
+      "component": "fields.related-link",
+      "repeatable": true
+    }
+  }
+}

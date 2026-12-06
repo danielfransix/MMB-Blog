@@ -15,7 +15,8 @@ export const LINKS = {
   // Navigation links
   NAV_HOME: '/',
   NAV_ABOUT: '/about',
-  NAV_BLOG: '/posts',
+  NAV_BLOG: '/blog',
+  NAV_PROJECTS: '/projects',
   NAV_CONTACT: '/contact',
   
   // Social media links
@@ -24,6 +25,9 @@ export const LINKS = {
   SOCIAL_INSTAGRAM: 'https://www.google.com',
   SOCIAL_LINKEDIN: 'https://www.google.com',
   
+  // Public contact email. PLACEHOLDER: no email existed in the repo; replace before launch.
+  CONTACT_EMAIL: 'hello@example.com',
+
   // Other interactive elements
   LOGO: '/',
   SEARCH: 'https://www.google.com',

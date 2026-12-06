@@ -1,0 +1,4 @@
+
+# local logs
+.next.log
+.strapi.log

@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_sections_summary",
+  "info": {
+    "displayName": "Article summary",
+    "icon": "bulletList"
+  },
+  "options": {},
+  "attributes": {
+    "items": {
+      "type": "component",
+      "component": "fields.summary-item",
+      "repeatable": true,
+      "required": true,
+      "min": 1
+    }
+  }
+}

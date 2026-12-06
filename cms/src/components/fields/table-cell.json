@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_fields_table_cell",
+  "info": {
+    "displayName": "Table cell"
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "richtext",
+      "required": true
+    }
+  }
+}

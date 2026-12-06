@@ -103,7 +103,7 @@ export function Home() {
         </div>
         <div className="flex justify-between">
           <button className="flex items-center gap-x-1 hover:text-[var(--hover-green)] transition-colors">
-            <p className="font-bold">Continue Reading</p>
+            <p className="type-text-base-bold">Continue Reading</p>
             <Icon icon="mingcute:right-line" />
           </button>
           <div className="flex gap-x-2 items-center">
@@ -125,7 +125,7 @@ export function Home() {
         </div>
       </div>
       <div className="flex flex-col gap-y-6">
-        <h1 className="text-3xl font-semibold sm:text-4xl text-center">
+        <h1 className="type-title-3xl sm:type-title-4xl text-center">
           Popular Posts
         </h1>
         <div className="flex gap-x-2">
@@ -139,9 +139,9 @@ export function Home() {
                 height={224}
               />
             </div>
-            <h3 className="font-semibold text-2xl">This is a very nice blogpost</h3>
+            <h3 className="type-title-2xl">This is a very nice blogpost</h3>
             <button className="flex items-center gap-x-1 hover:text-[var(--hover-green)] transition-colors">
-              <p className="font-bold">Read Post</p>
+              <p className="type-text-base-bold">Read Post</p>
               <Icon icon="mingcute:right-line" />
             </button>
           </div>
@@ -155,9 +155,9 @@ export function Home() {
                 height={224}
               />
             </div>
-            <h3 className="font-semibold text-2xl">This is a very nice blogpost</h3>
+            <h3 className="type-title-2xl">This is a very nice blogpost</h3>
             <button className="flex items-center gap-x-1 hover:text-[var(--hover-green)] transition-colors">
-              <p className="font-bold">Read Post</p>
+              <p className="type-text-base-bold">Read Post</p>
               <Icon icon="mingcute:right-line" />
             </button>
           </div>
@@ -171,9 +171,9 @@ export function Home() {
                 height={224}
               />
             </div>
-            <h3 className="font-semibold text-2xl">This is a very nice blogpost</h3>
+            <h3 className="type-title-2xl">This is a very nice blogpost</h3>
             <button className="flex items-center gap-x-1 hover:text-[var(--hover-green)] transition-colors">
-              <p className="font-bold">Read Post</p>
+              <p className="type-text-base-bold">Read Post</p>
               <Icon icon="mingcute:right-line" />
             </button>
           </div>
@@ -189,7 +189,7 @@ export function Home() {
           />
         </div>
         <div>
-          <h2 className="font-semibold text-3xl">This is a very nice blogpost</h2>
+          <h2 className="type-title-3xl">This is a very nice blogpost</h2>
         </div>
         <div className="flex gap-x-2 items-center">
           <div className="flex items-center gap-x-1">
@@ -216,7 +216,7 @@ export function Home() {
         </div>
         <div className="flex justify-between">
           <button className="flex items-center gap-x-1 hover:text-[var(--hover-green)] transition-colors">
-            <p className="font-bold">Continue Reading</p>
+            <p className="type-text-base-bold">Continue Reading</p>
             <Icon icon="mingcute:right-line" />
           </button>
           <div className="flex gap-x-2 items-center">
@@ -247,7 +247,7 @@ export function Home() {
           />
         </div>
         <div>
-          <h2 className="font-semibold text-3xl">This is a very nice blogpost</h2>
+          <h2 className="type-title-3xl">This is a very nice blogpost</h2>
         </div>
         <div className="flex gap-x-2 items-center">
           <div className="flex items-center gap-x-1">
@@ -274,7 +274,7 @@ export function Home() {
         </div>
         <div className="flex justify-between">
           <button className="flex items-center gap-x-1 hover:text-[var(--hover-green)] transition-colors">
-            <p className="font-bold">Continue Reading</p>
+            <p className="type-text-base-bold">Continue Reading</p>
             <Icon icon="mingcute:right-line" />
           </button>
           <div className="flex gap-x-2 items-center">

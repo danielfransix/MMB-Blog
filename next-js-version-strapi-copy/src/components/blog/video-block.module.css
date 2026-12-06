@@ -1,0 +1,59 @@
+@reference "../../app/globals.css";
+.figure { display: grid; gap: 12px; min-width: 0; margin: 0; }
+.frame { position: relative; isolation: isolate; overflow: hidden; border-radius: 2px; background: #0a0a0a; color: #fff; }
+.video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; cursor: pointer; }
+.poster { object-fit: cover; object-position: 50% 0; pointer-events: none; transition: opacity 200ms ease; }
+.poster[data-hidden="true"] { opacity: 0; }
+
+.scrim {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 200ms ease;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.7), transparent 45%, rgb(0 0 0 / 0.2));
+}
+.center { position: absolute; inset: 0 0 auto; top: 50%; display: flex; align-items: center; justify-content: space-between; padding: 0 8%; transform: translateY(-50%); pointer-events: none; }
+.lower { position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 12px; padding: 0 16px 12px; @apply type-text-sm-medium; opacity: 0; transition: opacity 200ms ease; }
+.skip { opacity: 0; transition: opacity 200ms ease, color 150ms ease, transform 150ms ease; }
+.play { transition: opacity 200ms ease, color 150ms ease, transform 150ms ease; }
+
+.button {
+  pointer-events: auto; display: grid; place-items: center; padding: 0; border: 0; border-radius: 999px;
+  background: none; color: inherit; cursor: pointer; transition: color 150ms ease, opacity 200ms ease, transform 150ms ease;
+  filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.5));
+}
+.button:active:not(:disabled) { transform: scale(0.94); }
+.button:disabled { opacity: 0.35; cursor: default; }
+.button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.big { width: 56px; height: 56px; }
+.main { width: 64px; height: 64px; }
+.small { width: 32px; height: 32px; }
+.skipIcon { position: relative; display: inline-grid; place-items: center; }
+.skipIcon span { position: absolute; @apply type-text-xs-bold; }
+
+.time { font-variant-numeric: tabular-nums; min-width: 2.75rem; }
+.speed { color: #fff; @apply type-text-base-medium; }
+
+.frame[data-active="true"] .scrim, .frame[data-active="true"] .lower, .frame[data-active="true"] .skip,
+.frame:focus-within .scrim, .frame:focus-within .lower, .frame:focus-within .skip { opacity: 1; }
+.frame[data-paused="true"] .scrim { opacity: 1; }
+.frame[data-idle-play="false"] .play { opacity: 0; pointer-events: none; }
+.frame[data-idle-play="false"][data-active="true"] .play, .frame[data-idle-play="false"]:focus-within .play { opacity: 1; pointer-events: auto; }
+@media (hover: hover) and (pointer: fine) {
+  .frame:hover .scrim, .frame:hover .lower, .frame:hover .skip { opacity: 1; }
+  .frame[data-idle-play="false"]:hover .play { opacity: 1; pointer-events: auto; }
+  .button:hover:not(:disabled) { color: var(--hover-green); }
+}
+
+.seek { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 24px; margin: 0; background: transparent; cursor: pointer; --progress: 0%; }
+.seek:disabled { cursor: default; opacity: 0.5; }
+.seek::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, #fff var(--progress), rgb(255 255 255 / 0.35) var(--progress)); }
+.seek::-moz-range-track { height: 4px; border-radius: 2px; background: rgb(255 255 255 / 0.35); }
+.seek::-moz-range-progress { height: 4px; border-radius: 2px; background: #fff; }
+.seek::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4px; border: 0; border-radius: 50%; background: #fff; transition: transform 150ms ease; }
+.seek::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: #fff; }
+.seek:active::-webkit-slider-thumb { transform: scale(1.3); }
+.seek:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
+
+.caption { color: var(--muted-foreground); @apply type-text-sm-medium; overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scrim, .lower, .skip, .play, .button, .poster, .seek::-webkit-slider-thumb { transition-duration: 1ms; }
+}

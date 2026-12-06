@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_sections_rich_text",
+  "info": {
+    "displayName": "Rich text",
+    "icon": "write"
+  },
+  "options": {},
+  "attributes": {
+    "body": {
+      "type": "richtext",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_sections_callout",
+  "info": {
+    "displayName": "Callout",
+    "icon": "information"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "body": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

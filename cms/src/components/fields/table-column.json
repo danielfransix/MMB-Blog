@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_fields_table_column",
+  "info": {
+    "displayName": "Table column"
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "string",
+      "required": true
+    },
+    "pinned": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

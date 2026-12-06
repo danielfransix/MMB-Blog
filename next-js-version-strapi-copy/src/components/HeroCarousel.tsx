@@ -7,10 +7,6 @@ interface HeroPost {
   title: string;
   href: string;
   imageSrc: string;
-  category: string;
-  publishedDate: string;
-  dateTime: string;
-  description: string;
 }
 
 interface HeroCarouselProps {
@@ -82,10 +78,6 @@ export default function HeroCarousel({ posts }: HeroCarouselProps) {
                   title={post.title}
                   href={post.href}
                   imageSrc={post.imageSrc}
-                  category={post.category}
-                  publishedDate={post.publishedDate}
-                  dateTime={post.dateTime}
-                  description={post.description}
                 />
               </div>
             ))}

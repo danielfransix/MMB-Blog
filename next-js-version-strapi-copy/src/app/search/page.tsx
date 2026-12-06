@@ -1,11 +1,11 @@
 import { Suspense } from "react";
-import SearchClient from "./SearchClient";
-import { fetchAPI, getStrapiMedia } from "../../lib/strapi";
+import SearchClient, { type SearchPost } from "./SearchClient";
+import { fetchAPI, getStrapiMedia, type RichTextNode, type StrapiArticle, type StrapiBlock, type StrapiListResponse } from "../../lib/strapi";
 
-async function getArticles(query?: string) {
+async function getArticles(query?: string): Promise<StrapiArticle[]> {
   // Fetch all articles (up to a reasonable limit) to perform deep search
   // since Strapi doesn't support filtering on dynamic zones (blocks) easily.
-  const data = await fetchAPI("/articles", {
+  const data = await fetchAPI<StrapiListResponse<StrapiArticle>>("/articles", {
     populate: {
       coverImage: {
         fields: ["url", "alternativeText", "caption", "width", "height"]
@@ -36,7 +36,7 @@ async function getArticles(query?: string) {
   console.log(`[SearchPage] Filtering for query: "${searchLower}"`);
 
   // Perform filtering in Node.js
-  const filtered = allArticles.filter((post: any) => {
+  const filtered = allArticles.filter((post) => {
     // Check title
     if (post.title?.toLowerCase().includes(searchLower)) return true;
     
@@ -56,10 +56,10 @@ async function getArticles(query?: string) {
   return filtered;
 }
 
-function extractTextFromRichText(nodes: any[]): string {
+function extractTextFromRichText(nodes: RichTextNode[] | undefined): string {
   if (!nodes || !Array.isArray(nodes)) return '';
   
-  return nodes.map(node => {
+  return nodes.map((node) => {
     if (node.text) {
       return node.text;
     }
@@ -70,10 +70,10 @@ function extractTextFromRichText(nodes: any[]): string {
   }).join(' ');
 }
 
-function extractTextFromBlocks(blocks: any[]): string {
+function extractTextFromBlocks(blocks: StrapiBlock[] | null | undefined): string {
   if (!blocks || !Array.isArray(blocks)) return '';
   
-  return blocks.map(block => {
+  return blocks.map((block) => {
     if (block.__component === 'shared.rich-text' && block.body) {
       return extractTextFromRichText(block.body);
     }
@@ -89,11 +89,11 @@ export default async function SearchPage({
   const { q } = await searchParams;
   const articles = await getArticles(q);
   
-  const formattedPosts = articles.map((post: any) => {
+  const formattedPosts = articles.map((post): SearchPost => {
     // Extract text from blocks for search
     let bodyContent = '';
     if (post.blocks) {
-      post.blocks.forEach((block: any) => {
+      post.blocks.forEach((block) => {
         if (block.__component === 'shared.rich-text' && block.body) {
           bodyContent += extractTextFromRichText(block.body) + ' ';
         }
@@ -115,7 +115,7 @@ export default async function SearchPage({
       publishedDate: new Date(post.publishedAt).toLocaleDateString(),
       dateTime: post.publishedAt,
       excerpt: post.excerpt || '',
-      authorName: post.author?.name,
+      authorName: post.author?.name ?? undefined,
       bodyText: bodyContent
     };
   });
