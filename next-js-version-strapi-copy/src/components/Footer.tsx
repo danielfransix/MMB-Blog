@@ -12,7 +12,7 @@ interface FooterProps {
 }
 
 /**
- * Footer component containing social media links and copyright information
+ * Footer component containing social media links
  * Uses SVG icons for social media platforms (Twitter, Facebook, Instagram, LinkedIn)
  */
 export function Footer({ socialLinks }: FooterProps) {
@@ -24,7 +24,6 @@ export function Footer({ socialLinks }: FooterProps) {
   return (
     <footer className="layout-footer-container">
       <div className="layout-footer-content">
-        <p className="layout-footer-copyright">&copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> Make Me Beautiful. All rights reserved.</p>
         <div className="layout-footer-social-links">
           <a href={twitterUrl} aria-label="Twitter" className="layout-footer-social-link">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" className="layout-footer-social-icon">

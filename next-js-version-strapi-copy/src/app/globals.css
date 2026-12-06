@@ -149,12 +149,9 @@ h1, h2, h3, h4, h5, h6, .h7 {
   }
   
   .layout-footer-content {
-    @apply max-w-[1296px] mx-auto px-12 flex justify-between items-center flex-wrap gap-5;
+    @apply max-w-[1296px] mx-auto px-12 flex justify-start items-center flex-wrap gap-5;
   }
   
-  .layout-footer-copyright {
-    @apply font-sans;
-  }
   
   .layout-footer-social-links {
     @apply flex gap-4;
