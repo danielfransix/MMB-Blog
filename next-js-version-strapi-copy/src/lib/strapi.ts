@@ -106,5 +106,7 @@ export function getStrapiMedia(url: string | null | undefined) {
   if (url.startsWith("http") || url.startsWith("//")) {
     return url;
   }
-  return `${getStrapiURL()}${url}`;
+  // Media must use the PUBLIC CMS URL (browsers and the image optimizer fetch it); STRAPI_URL may be an internal address.
+  const publicBase = process.env.NEXT_PUBLIC_STRAPI_API_URL || getStrapiURL();
+  return `${publicBase}${url}`;
 }
