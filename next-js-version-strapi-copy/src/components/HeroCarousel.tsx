@@ -1,5 +1,5 @@
 'use client';
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef } from 'react';
 import HeroCard from './HeroCard';
 
 interface HeroPost {
@@ -15,44 +15,27 @@ interface HeroCarouselProps {
 
 export default function HeroCarousel({ posts }: HeroCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [viewportWidth, setViewportWidth] = useState(800);
   const carouselRef = useRef<HTMLDivElement>(null);
-  
-  // Use all passed posts
+
   const displayPosts = posts;
   const maxIndex = displayPosts.length - 1;
-
-  // Calculate card width
-  // Desktop: 35% of viewport (half of previous 70%)
-  // Mobile: 72% of viewport (next card peeks in) for better readability
-  const isMobile = viewportWidth < 768;
-  const cardWidth = viewportWidth * (isMobile ? 0.72 : 0.35);
   const gap = 16;
-  const containerWidth = cardWidth * displayPosts.length + gap * (displayPosts.length - 1);
 
-  useEffect(() => {
-    const updateViewportWidth = () => {
-      setViewportWidth(window.innerWidth);
-    };
+  // Card width is pure CSS (72vw mobile so the next card peeks in, 35vw desktop),
+  // so the first paint is already final: no JS-driven resize jump after hydration.
+  // The scroll step is measured from the DOM when needed.
+  const getStep = () => {
+    const first = carouselRef.current?.firstElementChild as HTMLElement | null;
+    return (first?.offsetWidth ?? 0) + gap;
+  };
 
-    // Set initial width
-    updateViewportWidth();
-
-    // Add resize listener
-    window.addEventListener('resize', updateViewportWidth);
-
-    // Cleanup
-    return () => window.removeEventListener('resize', updateViewportWidth);
-  }, []);
-
-  const step = cardWidth + gap;
   // Full-bleed scroller; first card aligns with the page content edge.
   const edge = 'max(3rem, calc((100% - 1296px) / 2 + 3rem))';
 
   const scrollToIndex = (index: number) => {
     const i = Math.max(0, Math.min(maxIndex, index));
     setCurrentIndex(i);
-    carouselRef.current?.scrollTo({ left: i * step, behavior: 'smooth' });
+    carouselRef.current?.scrollTo({ left: i * getStep(), behavior: 'smooth' });
   };
 
   const goToPrevious = () => scrollToIndex(currentIndex - 1);
@@ -64,7 +47,7 @@ export default function HeroCarousel({ posts }: HeroCarouselProps) {
     const el = carouselRef.current;
     if (!el) return;
     const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2;
-    const index = atEnd ? maxIndex : Math.round(el.scrollLeft / step);
+    const index = atEnd ? maxIndex : Math.round(el.scrollLeft / getStep());
     setCurrentIndex(Math.max(0, Math.min(maxIndex, index)));
   };
 
@@ -78,7 +61,7 @@ export default function HeroCarousel({ posts }: HeroCarouselProps) {
           style={{ gap: `${gap}px`, paddingInline: edge, scrollPaddingInline: edge, paddingBlock: "0.5rem", marginBlock: "-0.5rem" }}
         >
           {displayPosts.map((post) => (
-            <div key={post.id} className="flex-shrink-0 snap-start" style={{ width: `${cardWidth}px` }}>
+            <div key={post.id} className="w-[72vw] flex-shrink-0 snap-start md:w-[35vw]">
               <HeroCard title={post.title} href={post.href} imageSrc={post.imageSrc} />
             </div>
           ))}
