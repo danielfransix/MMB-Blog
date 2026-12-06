@@ -11,7 +11,7 @@ export type PostCardProps = {
   imageAlt?: string;
   /** Opaque backdrop colour for transparent images. */
   backdrop?: string | null;
-  /** "grid" is the standard card; "hero" is the same card with a larger title for carousels. */
+  /** "grid" is the standard card; "hero" only changes the image sizes hint for carousels. */
   variant?: "grid" | "hero";
   priority?: boolean;
 };
@@ -33,7 +33,7 @@ export function PostCard({ href, title, imageSrc, imageAlt = "", backdrop, varia
             />
           ) : null}
         </div>
-        <h3 className={variant === "hero" ? styles.cardTitleHero : styles.cardTitle}>{title}</h3>
+        <h3 className={styles.cardTitle}>{title}</h3>
       </Link>
     </article>
   );

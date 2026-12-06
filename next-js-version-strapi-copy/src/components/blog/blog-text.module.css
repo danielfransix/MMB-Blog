@@ -64,11 +64,10 @@
 .cardImg { object-fit: cover; object-position: top; transition: transform 0.4s ease; }
 .cardTitle { @apply type-title-lg; margin: 0; transition: color 0.2s ease; }
 .cardLink:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
-.cardTitleHero { @apply type-title-4xl; margin: 0; font-size: clamp(1.75rem, 3vw, 2.25rem); /* fluid */ transition: color 0.2s ease; }
-.cardLink:focus-visible .cardTitle, .cardLink:focus-visible .cardTitleHero { color: var(--hover-green); }
+.cardLink:focus-visible .cardTitle { color: var(--hover-green); }
 .cardLink:focus-visible .cardMedia { border-color: var(--hover-green); }
 @media (hover: hover) and (pointer: fine) {
-  .cardLink:hover .cardTitle, .cardLink:hover .cardTitleHero { color: var(--hover-green); }
+  .cardLink:hover .cardTitle { color: var(--hover-green); }
   .cardLink:hover .cardMedia { border-color: var(--hover-green); }
   .cardLink:hover .cardMedia::after { opacity: 1; }
   .cardLink:hover .cardImg { transform: scale(1.03); }
@@ -80,6 +79,6 @@
 @media (max-width: 640px) { .relatedGrid { grid-template-columns: minmax(0, 1fr); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .prose a, .breadcrumb a, .cardMedia::after, .cardImg, .cardTitle, .cardTitleHero, .cardMedia { transition: none; }
+  .prose a, .breadcrumb a, .cardMedia::after, .cardImg, .cardTitle, .cardMedia { transition: none; }
   .cardLink:hover .cardImg { transform: none; }
 }
