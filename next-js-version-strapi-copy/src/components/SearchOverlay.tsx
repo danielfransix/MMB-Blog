@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 
 interface SearchOverlayProps {
@@ -10,6 +10,7 @@ interface SearchOverlayProps {
 export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const router = useRouter();
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
@@ -19,6 +20,7 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
     };
 
     if (isOpen) {
+      inputRef.current?.focus({ preventScroll: true });
       document.addEventListener("keydown", handleEscape);
       document.body.style.overflow = "hidden";
     } else {
@@ -31,11 +33,11 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
-
   return (
     <div 
-      className="search-overlay"
+      className={`search-overlay${isOpen ? " search-overlay-open" : ""}`}
+      aria-hidden={!isOpen}
+      inert={!isOpen}
       onClick={onClose}
     >
       <div 
@@ -60,12 +62,12 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
           }
         }} className="search-input-container group">
           <input
+            ref={inputRef}
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search posts..."
             className="search-input"
-            autoFocus
             onKeyDown={(e) => {
               if (e.key === 'Enter') {
                 e.preventDefault();

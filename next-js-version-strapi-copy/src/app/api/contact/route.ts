@@ -11,6 +11,8 @@ function tooMany(ip: string) {
   const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
   recent.push(now);
   hits.set(ip, recent);
+  // Keep the map bounded: drop other addresses whose window has fully expired.
+  if (hits.size > 500) for (const [k, v] of hits) if (v.every((t) => now - t >= WINDOW_MS)) hits.delete(k);
   return recent.length > MAX_PER_WINDOW;
 }
 

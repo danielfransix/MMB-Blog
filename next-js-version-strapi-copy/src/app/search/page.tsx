@@ -1,128 +1,52 @@
-import { Suspense } from "react";
-import SearchClient, { type SearchPost } from "./SearchClient";
-import { fetchAPI, getStrapiMedia, type RichTextNode, type StrapiArticle, type StrapiBlock, type StrapiListResponse } from "../../lib/strapi";
+import type { Metadata } from "next";
+import { getSearchIndex } from "@/lib/content";
+import { BlogPostCard } from "@/components/blog/post-card";
 
-async function getArticles(query?: string): Promise<StrapiArticle[]> {
-  // Fetch all articles (up to a reasonable limit) to perform deep search
-  // since Strapi doesn't support filtering on dynamic zones (blocks) easily.
-  const data = await fetchAPI<StrapiListResponse<StrapiArticle>>("/articles", {
-    populate: {
-      coverImage: {
-        fields: ["url", "alternativeText", "caption", "width", "height"]
-      },
-      author: {
-        populate: "*"
-      },
-      // category is an enum, so no need to populate it
-      blocks: {
-        populate: "*"
-      }
-    },
-    sort: ["publishedAt:desc"],
-    pagination: {
-      limit: 100 // Fetch a large number to ensure we cover most posts
-    }
-  });
+export const metadata: Metadata = { title: "Search", robots: { index: false } };
 
-  const allArticles = data?.data || [];
-  
-  console.log(`[SearchPage] Fetched ${allArticles.length} articles from Strapi`);
-
-  if (!query) {
-    return allArticles;
-  }
-
-  const searchLower = query.toLowerCase();
-  console.log(`[SearchPage] Filtering for query: "${searchLower}"`);
-
-  // Perform filtering in Node.js
-  const filtered = allArticles.filter((post) => {
-    // Check title
-    if (post.title?.toLowerCase().includes(searchLower)) return true;
-    
-    // Check excerpt
-    if (post.excerpt?.toLowerCase().includes(searchLower)) return true;
-    
-    // Check dynamic zone blocks
-    if (post.blocks) {
-      const bodyText = extractTextFromBlocks(post.blocks);
-      if (bodyText.toLowerCase().includes(searchLower)) return true;
-    }
-
-    return false;
-  });
-
-  console.log(`[SearchPage] Found ${filtered.length} matches`);
-  return filtered;
-}
-
-function extractTextFromRichText(nodes: RichTextNode[] | undefined): string {
-  if (!nodes || !Array.isArray(nodes)) return '';
-  
-  return nodes.map((node) => {
-    if (node.text) {
-      return node.text;
-    }
-    if (node.children) {
-      return extractTextFromRichText(node.children);
-    }
-    return '';
-  }).join(' ');
-}
-
-function extractTextFromBlocks(blocks: StrapiBlock[] | null | undefined): string {
-  if (!blocks || !Array.isArray(blocks)) return '';
-  
-  return blocks.map((block) => {
-    if (block.__component === 'shared.rich-text' && block.body) {
-      return extractTextFromRichText(block.body);
-    }
-    return '';
-  }).join(' ');
-}
-
-export default async function SearchPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ q?: string }>;
-}) {
-  const { q } = await searchParams;
-  const articles = await getArticles(q);
-  
-  const formattedPosts = articles.map((post): SearchPost => {
-    // Extract text from blocks for search
-    let bodyContent = '';
-    if (post.blocks) {
-      post.blocks.forEach((block) => {
-        if (block.__component === 'shared.rich-text' && block.body) {
-          bodyContent += extractTextFromRichText(block.body) + ' ';
-        }
-      });
-    }
-    
-    // Also check legacy content field if blocks is empty
-    if (!bodyContent && post.content) {
-      // Assuming post.content is a string (markdown) or similar
-      bodyContent = typeof post.content === 'string' ? post.content : '';
-    }
-
-    return {
-      id: post.id,
-      title: post.title,
-      href: `/posts/${post.slug}`,
-      imageSrc: getStrapiMedia(post.coverImage?.url) || '/img/logo.jpg',
-      category: post.category || 'General',
-      publishedDate: new Date(post.publishedAt).toLocaleDateString(),
-      dateTime: post.publishedAt,
-      excerpt: post.excerpt || '',
-      authorName: post.author?.name ?? undefined,
-      bodyText: bodyContent
-    };
-  });
+export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
+  const raw = (await searchParams).q;
+  const q = (Array.isArray(raw) ? raw[0] : raw)?.trim().slice(0, 100) ?? "";
+  const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const results = terms.length
+    ? (await getSearchIndex()).filter((r) => terms.every((t) => r.haystack.includes(t)))
+    : [];
 
   return (
-    <Suspense fallback={<div className="page-main-container"><div className="page-section-container">Loading...</div></div>}>
-      <SearchClient initialPosts={formattedPosts} />
-    </Suspense>
+    <div className="search-page-container">
+      <div className="search-page-content">
+        <div className="search-page-header">
+          <h1 className="search-page-title">Search</h1>
+          <form action="/search" method="get" role="search" className="search-page-input-container">
+            <input type="search" name="q" defaultValue={q} placeholder="Search posts and projects" aria-label="Search" className="search-page-input" autoComplete="off" />
+            <button type="submit" className="search-page-input-icon" aria-label="Search">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="text-gray-400">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        {q ? (
+          <div className="search-page-results-header">
+            <h2 className="search-page-results-count">
+              {results.length ? `${results.length} result${results.length === 1 ? "" : "s"} for “${q}”` : `No results for “${q}”`}
+            </h2>
+            {results.length === 0 ? <p className="search-page-no-results-text">Try different keywords or check your spelling.</p> : null}
+          </div>
+        ) : (
+          <p className="search-page-no-results-text">Type a word or phrase to search every post and project.</p>
+        )}
+
+        {results.length ? (
+          <div className="search-page-results-grid">
+            {results.map((r) => (
+              <BlogPostCard key={`${r.kind}-${r.entry.slug}`} post={r.entry} base={r.kind === "blog" ? "/blog" : "/projects"} />
+            ))}
+          </div>
+        ) : null}
+      </div>
+    </div>
   );
 }

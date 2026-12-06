@@ -3,7 +3,7 @@ import { DM_Mono, Manrope } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Navigation } from "./navigation";
-import { fetchAPI } from "../lib/strapi";
+import { getSocialLinks } from "../lib/content";
 
 const calSans = localFont({
   src: "./fonts/CalSans.woff2",
@@ -14,8 +14,10 @@ const calSans = localFont({
 import { Footer } from "../components/Footer";
 
 export const metadata: Metadata = {
-  title: "MakeMeBeautiful",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.makemebeautiful.ink"),
+  title: { default: "MakeMeBeautiful", template: "%s | MakeMeBeautiful" },
   description: "A blog about inner beauty",
+  openGraph: { siteName: "MakeMeBeautiful", type: "website" },
 };
 
 // Manrope for body copy (sans-serif)
@@ -33,8 +35,7 @@ const dmMono = DM_Mono({
 });
 
 export default async function RootLayout({ children, }: Readonly<{ children: React.ReactNode }>) {
-  const socialData = await fetchAPI<{ data?: Record<string, string | undefined> }>("/social-link");
-  const socialLinks = socialData?.data || {};
+  const socialLinks = await getSocialLinks();
 
   return (
     <html lang="en" suppressHydrationWarning>
