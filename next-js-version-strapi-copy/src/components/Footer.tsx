@@ -24,7 +24,7 @@ export function Footer({ socialLinks }: FooterProps) {
   return (
     <footer className="layout-footer-container">
       <div className="layout-footer-content">
-        <p className="layout-footer-copyright">&copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> My Blog. All rights reserved.</p>
+        <p className="layout-footer-copyright">&copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> Make Me Beautiful. All rights reserved.</p>
         <div className="layout-footer-social-links">
           <a href={twitterUrl} aria-label="Twitter" className="layout-footer-social-link">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" className="layout-footer-social-icon">
